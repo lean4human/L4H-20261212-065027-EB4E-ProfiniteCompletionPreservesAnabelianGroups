@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be an anabelian profinite group.",
+      "id": "profinite-group",
+      "lean_fragment": "∀ (G : Type u) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [ContinuousInv G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite simple group $S$ is an abstract composition factor of $G$ if it occurs up to isomorphism in a composition series of some finite abstract quotient of $G$.",
+      "id": "abstract-composition-factor",
+      "lean_fragment": "let hasFactor (S : Type) [Group S] (acceptKernel : Subgroup G → Prop) : Prop :=\n      Nontrivial S ∧\n        (∀ N : Subgroup S, N.Normal → N = ⊥ ∨ N = ⊤) ∧\n        ∃ (Q : Type) (groupQ : Group Q) (_ : Finite Q),\n          letI : Group Q := groupQ\n          ∃ f : G →* Q,\n            Function.Surjective f ∧ acceptKernel f.ker ∧\n            ∃ (n : ℕ) (H : ℕ → Subgroup Q),\n              H 0 = ⊤ ∧\n              (∀ i : ℕ, i < n →\n                H (i + 1) ≤ H i ∧ ((H (i + 1)).subgroupOf (H i)).Normal) ∧\n              ∃ q : (H n) →* S, Function.Surjective q\n    let allFactorsNonabelian (acceptKernel : Subgroup G → Prop) : Prop :=\n      ∀ (S : Type) [Group S] [Finite S],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is a topological composition factor if it occurs up to isomorphism in a composition series of some continuous finite quotient of $G$, with the quotient given the discrete topology.",
+      "id": "topological-composition-factor",
+      "lean_fragment": "allFactorsNonabelian (fun N => IsOpen (N : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A profinite group $H$ is anabelian if every topological composition factor of $H$ is nonabelian. Equivalently, every continuous finite quotient of $H$ has only nonabelian composition factors.",
+      "id": "anabelian-hypothesis",
+      "lean_fragment": "let allFactorsNonabelian (acceptKernel : Subgroup G → Prop) : Prop :=\n      ∀ (S : Type) [Group S] [Finite S],\n        hasFactor S acceptKernel → ¬ (∀ a b : S, a * b = b * a)\n    allFactorsNonabelian (fun N => IsOpen (N : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\widehat G$ for the profinite completion of the underlying abstract group of $G$, taken over all normal subgroups of finite index.",
+      "id": "completion-and-finite-quotients",
+      "lean_fragment": "allFactorsNonabelian (fun N => IsOpen (N : Set G)) →\n      allFactorsNonabelian (fun _ => True)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be an anabelian profinite group. Must the profinite completion $\\widehat G$ of its underlying abstract group also be anabelian? Equivalently, if every topological composition factor of $G$ is nonabelian, must every abstract composition factor of $G$ be nonabelian?",
+      "id": "preservation-question",
+      "lean_fragment": "allFactorsNonabelian (fun N => IsOpen (N : Set G)) →\n      allFactorsNonabelian (fun _ => True)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cad08baf1cb4b89d993467b80675f3b9ab770700",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the question using finite quotients and composition factors. It asks whether the condition on continuous finite quotients implies the same condition on all finite abstract quotients.",
+      "credit": "Tamar Bar-On and Nikolay Nikolov pose Question Twenty-Two in the first arXiv version of their paper. The proof of the following proposition establishes abstract perfectness under the same hypothesis.",
+      "motivation": "The authors ask whether the absence of abelian composition factors in continuous finite quotients constrains every finite quotient of the underlying abstract group. They motivate the question with the preservation of prosolvability under profinite completion.",
+      "statement": "Let $G$ be an anabelian profinite group. Must the profinite completion $\\widehat G$ of its underlying abstract group also be anabelian? Equivalently, if every topological composition factor of $G$ is nonabelian, must every abstract composition factor of $G$ be nonabelian?",
+      "title": "Profinite completion of anabelian profinite groups"
+    },
+    "zh": {
+      "contribution": "Lean 命题用有限商群及其合成因子表述原问，询问连续有限商群的合成因子均非阿贝尔这一条件是否也适用于所有有限抽象商群。",
+      "credit": "Tamar Bar-On 与 Nikolay Nikolov 在预印本第一版提出第二十二问，随后命题的证明在同一假设下建立了底层抽象群的完美性。",
+      "motivation": "拟有限完备化保持所有连续有限商群均可解这一性质。作者由此追问，连续有限商群的合成因子全为非阿贝尔群这一条件能否约束底层抽象群的所有有限商群。",
+      "statement": "设 $G$ 是无阿贝尔合成因子的拟有限群。其底层抽象群的拟有限完备化 $\\widehat G$ 是否也无阿贝尔合成因子？等价地，若 $G$ 的每个拓扑合成因子均为非阿贝尔群，$G$ 的每个抽象合成因子是否也均为非阿贝尔群？",
+      "title": "无阿贝尔合成因子的拟有限群的完备化"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-065027-EB4E-ProfiniteCompletionPreservesAnabelianGroups",
+  "review_scope": {
+    "boundary_cases": "Trivial quotients have no nontrivial simple factors. The chain can have length zero when the whole quotient is simple. For finite discrete groups every kernel is open.",
+    "correspondence": {
+      "conclusion": "Every composition factor in every finite quotient of the underlying abstract group is nonabelian, equivalently the completion is anabelian.",
+      "correspondence": "Surjectivity represents finite quotients, open kernels express continuity into discrete quotients, and a finite subnormal chain ending in a simple quotient captures occurrence of a composition factor.",
+      "definitions": "The composition factors are nontrivial simple factors in composition series of finite quotient groups. Topological factors use continuous quotients. Anabelian groups have only nonabelian topological factors.",
+      "hypotheses": "The group is profinite and every composition factor of each continuous finite quotient is nonabelian.",
+      "reviewer": "site-review-TMBKKd9EFzwhhGGzD9HGSIThwCbnG40vrnMc2CvChqk",
+      "scope": "Question Twenty-Two was posed independently. Question Twenty-Five concerns inclusion of all factor types for every profinite group.",
+      "source_statement": "Bar-On and Nikolov, first arXiv version, Section Three, Question Twenty-Two on page nine, ask if the profinite completion of an anabelian profinite group is anabelian."
+    },
+    "dependencies": "The comparison uses Proposition Four, the finite-quotient correspondence of Section Three, and finite composition-series refinement. The target uses Mathlib group and topology definitions.",
+    "domains": "The ambient group has an arbitrary carrier universe and a compact Hausdorff totally disconnected group topology. The finite quotient and factor carriers may be taken small by transporting them to finite enumerated types.",
+    "nonvacuity": "The discrete alternating group on five letters is an anabelian profinite group with a nontrivial topological composition factor.",
+    "preparer": "site-publication-cad08baf1cb4b89d993467b80675f3b9ab770700",
+    "reviewer": "site-review-TMBKKd9EFzwhhGGzD9HGSIThwCbnG40vrnMc2CvChqk",
+    "source_sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb",
+    "target_digest": "7c6ee929765f6a4c61a6adebcf2a5868ac10343ddd8b12cc3b452d008c80fd34"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tamar Bar-On",
+      "Nikolay Nikolov"
+    ],
+    "locator": "Section Three, Question 22, page 9 of the first arXiv version",
+    "path": "README.md",
+    "prior_credit": "Bar-On and Nikolov pose the question. Proposition 23 of the first arXiv version proves abstract perfectness under the hypothesis of the question.",
+    "revision": "cad08baf1cb4b89d993467b80675f3b9ab770700",
+    "sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb"
+  },
+  "source_digest": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb",
+  "sources": {
+    "README.md": {
+      "sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type u) [Group G] [TopologicalSpace G] [ContinuousMul G]\n    [ContinuousInv G] [CompactSpace G] [T2Space G] [TotallyDisconnectedSpace G],\n    let hasFactor (S : Type) [Group S] (acceptKernel : Subgroup G → Prop) : Prop :=\n      Nontrivial S ∧\n        (∀ N : Subgroup S, N.Normal → N = ⊥ ∨ N = ⊤) ∧\n        ∃ (Q : Type) (groupQ : Group Q) (_ : Finite Q),\n          letI : Group Q := groupQ\n          ∃ f : G →* Q,\n            Function.Surjective f ∧ acceptKernel f.ker ∧\n            ∃ (n : ℕ) (H : ℕ → Subgroup Q),\n              H 0 = ⊤ ∧\n              (∀ i : ℕ, i < n →\n                H (i + 1) ≤ H i ∧ ((H (i + 1)).subgroupOf (H i)).Normal) ∧\n              ∃ q : (H n) →* S, Function.Surjective q\n    let allFactorsNonabelian (acceptKernel : Subgroup G → Prop) : Prop :=\n      ∀ (S : Type) [Group S] [Finite S],\n        hasFactor S acceptKernel → ¬ (∀ a b : S, a * b = b * a)\n    allFactorsNonabelian (fun N => IsOpen (N : Set G)) →\n      allFactorsNonabelian (fun _ => True)\n",
+    "state": "preparing",
+    "target_digest": "7c6ee929765f6a4c61a6adebcf2a5868ac10343ddd8b12cc3b452d008c80fd34"
+  },
+  "target_id": "proposition"
+}
