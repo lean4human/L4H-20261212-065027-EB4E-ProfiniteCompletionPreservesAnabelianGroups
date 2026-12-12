@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-065027-EB4E-ProfiniteCompletionPreservesAnabelianGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be an anabelian profinite group. Must the profinite completion $\\widehat G$ of its underlying abstract group also be anabelian? Equivalently, if every topological composition factor of $G$ is nonabelian, must every abstract composition factor of $G$ be nonabelian?",
+          "title": "Profinite completion of anabelian profinite groups",
+          "value": "Determine whether profinite completion preserves the class of profinite groups with only nonabelian topological composition factors."
+        },
+        "zh": {
+          "statement": "设 $G$ 是无阿贝尔合成因子的拟有限群。其底层抽象群的拟有限完备化 $\\widehat G$ 是否也无阿贝尔合成因子？等价地，若 $G$ 的每个拓扑合成因子均为非阿贝尔群，$G$ 的每个抽象合成因子是否也均为非阿贝尔群？",
+          "title": "无阿贝尔合成因子的拟有限群的完备化",
+          "value": "判定拟有限完备化是否保持拓扑合成因子全为非阿贝尔群的这一类拟有限群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tamar Bar-On",
+          "Nikolay Nikolov"
+        ],
+        "locator": "Section Three, Question 22, page 9 of the first arXiv version",
+        "path": "README.md",
+        "prior_credit": "Bar-On and Nikolov pose the question. Proposition 23 of the first arXiv version proves abstract perfectness under the hypothesis of the question.",
+        "revision": "cad08baf1cb4b89d993467b80675f3b9ab770700",
+        "sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb"
+      },
+      "state": "preparing",
+      "target_digest": "7c6ee929765f6a4c61a6adebcf2a5868ac10343ddd8b12cc3b452d008c80fd34"
+    }
+  }
 }
