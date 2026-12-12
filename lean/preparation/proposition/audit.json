@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The profinite domain includes finite discrete groups, the trivial group and infinite profinite groups.",
+      "clause": "profinite-group",
+      "conclusion": "The same arbitrary profinite group is tested in the open-kernel hypothesis and the unrestricted finite-quotient conclusion.",
+      "definitions": "The group has continuous multiplication and inversion and is compact, Hausdorff and totally disconnected, which characterizes profinite groups.",
+      "dependencies": "Mathlib supplies the group and topology classes. The comparison uses the standard topological characterization of profinite groups.",
+      "hypotheses": "The domain imposes the given topological group conditions. The anabelian premise itself is checked in the antecedent.",
+      "nonvacuity": "The discrete alternating group on five letters satisfies the ambient group conditions and the anabelian premise.",
+      "quantifiers": "The outer binder ranges over every group with the specified topology, with an arbitrary universe for the carrier.",
+      "scope_and_credit": "Bar-On and Nikolov quantify over anabelian profinite groups in Question Twenty-Two. This clause checks the profinite domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a chain of length zero the whole quotient can be simple. Equal adjacent groups can be removed, and the trivial quotient has no nontrivial factor.",
+      "clause": "abstract-composition-factor",
+      "conclusion": "A composition-series prefix witnesses the predicate. Conversely refine the prefix, retain the simple final quotient step and extend below its kernel to obtain a composition series containing that factor.",
+      "definitions": "Nontriviality and the normal subgroup test express simplicity. The kernel of the final surjection supplies the step with the required factor type.",
+      "dependencies": "The comparison uses finite-group composition-series refinement. Finite groups can be transported to finite types in the smallest universe.",
+      "hypotheses": "The first homomorphism must surject onto a finite group. The abstract specialization accepts every kernel.",
+      "nonvacuity": "For a finite simple group, the identity quotient and a chain of length zero witness its own factor type.",
+      "quantifiers": "For each finite factor candidate, the predicate asks for a finite quotient and a finite subnormal chain whose last subgroup surjects onto the candidate.",
+      "scope_and_credit": "Section Three gives the abstract factor definition in terms of occurrence in some finite abstract quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every kernel is open for a discrete source, while the one-element quotient contributes no simple nontrivial factor.",
+      "clause": "topological-composition-factor",
+      "conclusion": "The factor types witnessed using open kernels are exactly those appearing in continuous finite quotients.",
+      "definitions": "A homomorphism to a discrete group is continuous exactly when its kernel is open because each nonempty fiber is a translate of the kernel.",
+      "dependencies": "Proposition Four identifies these factor types with those in a profinite composition series. Discrete continuity is checked by the open kernel.",
+      "hypotheses": "The common factor predicate still requires a finite quotient. The topological specialization also requires its kernel to be open.",
+      "nonvacuity": "The identity of a finite nonabelian simple group with its discrete topology witnesses a continuous quotient and its factor type.",
+      "quantifiers": "The topological test uses the same universal quantifier on finite factor candidates and existential witnesses for the quotient and chain.",
+      "scope_and_credit": "Section Three explicitly defines topological factors using finite topological quotients, in agreement with Proposition Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group satisfies this condition because its finite quotients have no nontrivial simple factor.",
+      "clause": "anabelian-hypothesis",
+      "conclusion": "The left side of the final implication expresses precisely that every topological composition factor of the original group is nonabelian.",
+      "definitions": "Nonabelianity is the negation of universal pairwise commutativity in the candidate factor group.",
+      "dependencies": "The equivalence with the paper’s profinite definition uses Proposition Four on occurrence in continuous finite quotients.",
+      "hypotheses": "The accepted kernels are open, so the condition applies to each continuous finite quotient of the original profinite group.",
+      "nonvacuity": "The finite alternating group on five letters satisfies the assumption and has a nonabelian composition factor.",
+      "quantifiers": "The antecedent tests every finite group and requires noncommutativity when that group satisfies the topological factor predicate.",
+      "scope_and_credit": "The authors introduce anabelian profinite groups immediately before Question Twenty-Two in the first preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a finite discrete source the canonical completion is isomorphic to the group. Trivial quotients contribute no factors to either test.",
+      "clause": "completion-and-finite-quotients",
+      "conclusion": "The consequent checks the topological factors of the completion by testing factors occurring in the source group’s finite abstract quotients.",
+      "definitions": "The completion is the inverse limit of all finite abstract quotients. Its continuous finite quotients correspond to those of the abstract source group.",
+      "dependencies": "Section Three gives the finite-quotient correspondence. The original group has dense canonical image, so a continuous surjection onto a finite discrete group remains surjective on restriction.",
+      "hypotheses": "Completing the underlying abstract group means every finite-index normal subgroup can be a kernel of a finite quotient in the system.",
+      "nonvacuity": "Every finite abstract quotient extends to a continuous finite quotient of the completion, so the consequent includes every test prescribed by the question.",
+      "quantifiers": "In the consequent the quotient witnesses range over all surjections to finite groups, including those with nonopen kernels.",
+      "scope_and_credit": "The first preprint defines the completion and states the correspondence on page eight of Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For finite discrete groups both quotient tests coincide. The implication covers infinite profinite groups as well.",
+      "clause": "preservation-question",
+      "conclusion": "The right side requires every simple factor in any finite abstract quotient to be nonabelian. This is the preservation direction asked by the paper.",
+      "definitions": "Anabelianity restricts the topological composition factors to nonabelian types. For the completion these are the abstract factor types of the original group.",
+      "dependencies": "The factor identification and the finite-quotient correspondence justify the consequent. Abstract perfectness leaves the possibility of an abelian composition factor inside a finite quotient.",
+      "hypotheses": "The left side requires every simple factor arising via a continuous finite quotient of the original group to be nonabelian.",
+      "nonvacuity": "The premise admits nontrivial examples such as the finite alternating group on five letters, and the conclusion tests each candidate abelian simple factor.",
+      "quantifiers": "The outer binder covers every profinite group, and the implication asks whether anabelianity of each such group implies anabelianity of its completion.",
+      "scope_and_credit": "Question Twenty-Two is posed separately by Bar-On and Nikolov on page nine. Question Twenty-Five on page ten asks a stronger factor-type comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb7c2e7ef561c78f48b0b776952746f0be2d65b96a64b653fa93cb9adf609093",
+  "repository": "lean4human/L4H-20261212-065027-EB4E-ProfiniteCompletionPreservesAnabelianGroups",
+  "reviewer_operation": "site-review-TMBKKd9EFzwhhGGzD9HGSIThwCbnG40vrnMc2CvChqk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript preserves Question Twenty-Two and spells out its equivalent comparison of topological and abstract composition factors. The target covers the full profinite domain, both kinds of finite quotients, occurrence of a finite simple factor, and the implication from topological to abstract nonabelianity. Proposition Four and the completion correspondence in Section Three account for the finite-quotient formulation.",
+  "source_digest": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb",
+  "target_id": "proposition"
+}
