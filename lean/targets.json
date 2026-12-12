@@ -24,6 +24,30 @@
           "value": "判定拟有限完备化是否保持拓扑合成因子全为非阿贝尔群的这一类拟有限群。"
         }
       },
+      "review": {
+        "boundary_cases": "Trivial quotients have no nontrivial simple factors. The chain can have length zero when the whole quotient is simple. For finite discrete groups every kernel is open.",
+        "correspondence": {
+          "conclusion": "Every composition factor in every finite quotient of the underlying abstract group is nonabelian, equivalently the completion is anabelian.",
+          "correspondence": "Surjectivity represents finite quotients, open kernels express continuity into discrete quotients, and a finite subnormal chain ending in a simple quotient captures occurrence of a composition factor.",
+          "definitions": "The composition factors are nontrivial simple factors in composition series of finite quotient groups. Topological factors use continuous quotients. Anabelian groups have only nonabelian topological factors.",
+          "hypotheses": "The group is profinite and every composition factor of each continuous finite quotient is nonabelian.",
+          "reviewer": "site-review-TMBKKd9EFzwhhGGzD9HGSIThwCbnG40vrnMc2CvChqk",
+          "scope": "Question Twenty-Two was posed independently. Question Twenty-Five concerns inclusion of all factor types for every profinite group.",
+          "source_statement": "Bar-On and Nikolov, first arXiv version, Section Three, Question Twenty-Two on page nine, ask if the profinite completion of an anabelian profinite group is anabelian."
+        },
+        "dependencies": "The comparison uses Proposition Four, the finite-quotient correspondence of Section Three, and finite composition-series refinement. The target uses Mathlib group and topology definitions.",
+        "domains": "The ambient group has an arbitrary carrier universe and a compact Hausdorff totally disconnected group topology. The finite quotient and factor carriers may be taken small by transporting them to finite enumerated types.",
+        "evidence": {
+          "audit_sha256": "5ff6b18f4c524d9b67d46181548b1236f5484eec39e9eda00410db8ffd65c8b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb7c2e7ef561c78f48b0b776952746f0be2d65b96a64b653fa93cb9adf609093"
+        },
+        "nonvacuity": "The discrete alternating group on five letters is an anabelian profinite group with a nontrivial topological composition factor.",
+        "preparer": "site-publication-cad08baf1cb4b89d993467b80675f3b9ab770700",
+        "reviewer": "site-review-TMBKKd9EFzwhhGGzD9HGSIThwCbnG40vrnMc2CvChqk",
+        "source_sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb",
+        "target_digest": "7c6ee929765f6a4c61a6adebcf2a5868ac10343ddd8b12cc3b452d008c80fd34"
+      },
       "source": {
         "authors": [
           "Tamar Bar-On",
@@ -35,7 +59,7 @@
         "revision": "cad08baf1cb4b89d993467b80675f3b9ab770700",
         "sha256": "f4bd280c4a3f698e43cf6cbac815362fd5fd6b314f1e7d198e7a755bb969adbb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c6ee929765f6a4c61a6adebcf2a5868ac10343ddd8b12cc3b452d008c80fd34"
     }
   }
